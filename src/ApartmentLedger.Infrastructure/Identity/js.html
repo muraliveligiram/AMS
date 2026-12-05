@@ -1,0 +1,24 @@
+<html>
+    <head>
+        <script>
+
+            // Non-strict
+// function f() { total = 5; }  
+// f(); console.log(total);      // 5
+
+// // Strict
+"use strict";
+function f() {  let total = 5; 
+    return { total: total };
+}  
+ console.log(f()); 
+
+ class Button {
+  constructor() { this.label = "Save"; }
+  click() { console.log(this.label); }
+}
+const fn = new Button();
+fn.click(); // Save
+        </script>
+    </head>
+</html>

@@ -1,0 +1,33 @@
+# Requests for the VS Code REST Client / Rider / Visual Studio .http runner.
+@api = http://localhost:5080/api
+
+### Login as admin (copy accessToken into @token below)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@ledger.local", "password": "Admin@123" }
+
+###
+@token = paste-access-token-here
+
+### Apartments
+GET {{api}}/apartments?page=1&pageSize=20
+Authorization: Bearer {{token}}
+
+### Ledger for apartment 1 (adjust month/year)
+GET {{api}}/apartments/1/ledger?month=10&year=2026
+Authorization: Bearer {{token}}
+
+### Owner: login as a flat owner, then call /me endpoints with that token
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "ravi@ledger.local", "password": "Owner@123" }
+
+### My flats
+GET {{api}}/me/flats
+Authorization: Bearer {{token}}
+
+### My ledger (defaults to previous month)
+GET {{api}}/me/ledger
+Authorization: Bearer {{token}}

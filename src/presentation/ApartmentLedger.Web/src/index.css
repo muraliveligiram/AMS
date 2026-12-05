@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme from the BlockLedger prototype (src/presentation/Web/src/styles.css). */
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-slate-50 font-sans text-slate-900; }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.7px; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-white; }
+}
+
+@layer components {
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Small uppercase section labels ("PROPERTY DIRECTORY", "TOTAL SPENT", …). */
+  .kicker { @apply text-[10px] font-bold uppercase text-slate-500; letter-spacing: 1.1px; }
+  .status-dot { @apply inline-block h-1.5 w-1.5 rounded-full bg-brand-500; }
+
+  .brand-mark {
+    @apply grid h-[29px] w-[29px] place-items-center rounded-[9px] font-display text-[17px] font-extrabold text-white;
+    background: #658c73;
+  }
+  .wordmark { @apply font-display text-xl font-extrabold text-brand-900; letter-spacing: -0.8px; }
+  .wordmark-light { @apply font-medium; color: #789080; }
+
+  .icon-tile { @apply grid h-[27px] w-[27px] shrink-0 place-items-center rounded-[7px] text-[13px]; }
+}
